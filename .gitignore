@@ -1,0 +1,27 @@
+# Archivos de configuración y credenciales
+**/application.properties
+**/.env
+**/.env.*
+
+# Archivos generados
+**/target/
+**/node_modules/
+**/.angular/
+**/dist/
+
+# Configuraciones locales
+**/.vscode/
+
+# Copia del historial anterior
+mastermotos-back-git-respaldo/
+
+# Archivos comprimidos y copias de seguridad
+*.rar
+*.bak
+
+# Carpetas que no se incluirán
+Recursos/
+v2/
+
+# Música que no se incluirá en el repositorio
+**/public/Music/

@@ -1,0 +1,96 @@
+
+<div class="menu-lateral">
+
+  <!-- ENCABEZADO DEL MENÚ -->
+  <div class="menu-encabezado">
+
+    <span>MENÚ PRINCIPAL</span>
+
+    <button
+      type="button"
+      class="btn-cerrar-menu"
+      (click)="cerrar.emit()"
+      aria-label="Cerrar menú">
+      <img
+        src="/Xx.png"
+        alt="Detalles"
+        width="18"
+        height="18">
+
+    </button>
+
+  </div>
+
+  <!-- LISTA DE MÓDULOS -->
+  <ul class="nav flex-column menu-lista">
+
+    <li
+      *ngFor="let modulo of menu"
+      class="nav-item mb-2">
+
+      <!-- MÓDULO -->
+      <button
+        type="button"
+        class="menu-modulo"
+        (click)="toggle(modulo)">
+
+        <span>{{ modulo.nombre }}</span>
+
+        <i
+          class="fa-solid"
+          [ngClass]="modulo.expandido
+            ? 'fa-chevron-up'
+            : 'fa-chevron-down'">
+        </i>
+
+      </button>
+
+      <!-- SUBMÓDULOS -->
+      <ul
+        *ngIf="modulo.expandido"
+        class="nav flex-column menu-sublista">
+
+        <li
+          *ngFor="let sub of modulo.submodulos"
+          class="nav-item">
+
+          <a
+            [routerLink]="sub.ruta"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="menu-submodulo">
+
+            <span class="punto-menu"></span>
+
+            {{ sub.nombre }}
+
+          </a>
+
+        </li>
+
+      </ul>
+
+    </li>
+
+  </ul>
+<!-- CERRAR SESIÓN -->
+<button
+  type="button"
+  class="menu-cerrar-sesion"
+  [class.menu-cerrar-oculto]="!abierto"
+  (click)="cerrarSesion()">
+
+  <i class="fa-solid fa-right-from-bracket"></i>
+
+  <span>Cerrar sesión</span>
+
+</button>
+</div>
+
+
+  
+  
+  
+  
+  
+  

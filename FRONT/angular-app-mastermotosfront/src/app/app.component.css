@@ -1,0 +1,225 @@
+/* ========================================================= */
+/* FONDO GENERAL - MASTER MOTOS                              */
+/* ========================================================= */
+
+.layout-principal {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+
+  background-color: #F7F7F8;
+
+  background-image:
+
+    /* Líneas grafito finas */
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 105px,
+      rgba(52, 58, 64, 0.10) 105px,
+      rgba(52, 58, 64, 0.10) 118px,
+      transparent 108px,
+      transparent 250px
+    ),
+
+    /* Líneas naranjas */
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 190px,
+      rgba(241, 90, 36, 0.15) 190px,
+      rgba(241, 90, 36, 0.15) 196px,
+      transparent 196px,
+      transparent 370px
+    ),
+
+    /* Líneas grafito medianas */
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 280px,
+      rgba(52, 58, 64, 0.09) 280px,
+      rgba(52, 58, 64, 0.09) 301px,
+      transparent 291px,
+      transparent 450px
+    ),
+
+    /* Líneas grafito gruesas */
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 390px,
+      rgba(52, 58, 64, 0.06) 390px,
+      rgba(52, 58, 64, 0.06) 424px,
+      transparent 414px,
+      transparent 590px
+    ),
+
+    /* Fondo base */
+    linear-gradient(
+      135deg,
+      #F3F3F4,
+      #FFFFFF 50%,
+      #F5F5F6
+    );
+
+  background-attachment: fixed;
+}
+
+/* ================================================= */
+/* ENCABEZADO */
+/* ================================================= */
+
+.encabezado-principal {
+  height: 70px;
+  width: 100%;
+
+  background-color: #292D32;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 25px;
+  gap: 20px;
+
+  z-index: 1000;
+}
+
+.titulo-principal {
+  color: white;
+  font-size: 25px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.titulo-principal span {
+  color: #F47732;
+}
+
+/* BOTÓN MENÚ */
+
+.btn-menu {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-menu img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+  transform: translateX(-4px);
+}
+
+.btn-menu:hover {
+  background-color: #41464B;
+}
+
+/* ================================================= */
+/* CONTENEDOR PRINCIPAL */
+/* ================================================= */
+
+.contenedor-principal {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+
+  overflow: visible;
+  display: flex;
+
+  align-items: stretch;
+}
+/* ================================================= */
+/* MENÚ LATERAL */
+/* ================================================= */
+
+.sidebar {
+  flex: 0 0 16.666667%;
+  width: 16.666667%;
+  min-width: 16.666667%;
+  transition: margin-left 0.3s ease;
+  background-color: #292D32;
+
+  margin-left: 0;
+
+  transition: margin-left 0.3s ease;
+
+  overflow: visible;
+}
+
+.sidebar.sidebar-oculto {
+  margin-left: -16.666667%;
+}
+.sidebar-contenido {
+  width: 100%;
+  height: 100%;
+
+  position: relative;
+}
+
+/* ================================================= */
+/* CONTENIDO */
+/* ================================================= */
+
+.contenido-principal {
+  flex: 1;
+  min-width: 0;
+
+  padding: 25px;
+
+  overflow: visible;
+
+  transition: all 0.3s ease;
+}
+
+.contenido-principal.con-menu {
+  width: auto;
+  margin-left: 0;
+}
+
+/* ================================================= */
+/* TABLETS */
+/* ================================================= */
+
+@media (max-width: 991px) and (min-width: 768px) {
+
+  .sidebar {
+    flex-basis: 25%;
+    width: 25%;
+  }
+
+  .contenido-principal.con-menu {
+    width: 75%;
+    margin-left: 25%;
+  }
+
+}
+
+/* ================================================= */
+/* CELULARES */
+/* ================================================= */
+
+@media (max-width: 767px) {
+
+  .sidebar {
+    flex-basis: 80%;
+    width: 80%;
+    max-width: 300px;
+  }
+
+  .contenido-principal.con-menu {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .encabezado-principal {
+    padding: 0 15px;
+  }
+
+}

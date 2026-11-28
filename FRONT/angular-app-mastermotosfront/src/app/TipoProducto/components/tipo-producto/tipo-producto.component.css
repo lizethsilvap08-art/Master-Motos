@@ -1,0 +1,332 @@
+/* ========================================================= */
+/* TIPO PRODUCTO - TABLA                                    */
+/* ========================================================= */
+
+/* Borde general de la tabla */
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid #C5C9CE !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+/* Encabezado */
+.table thead {
+  background-color: #E9EAEC;
+}
+
+.table thead th {
+  background-color: transparent !important;
+  color: #343A40 !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid #C5C9CE !important;
+}
+
+/* Celdas */
+.table tbody td {
+  border-bottom: 1px solid #E5E7E9;
+  color: #343A40;
+}
+
+/* Última fila */
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover > td:first-child {
+  border-left: 3px solid #a0a0a0 !important;
+}
+
+/* Efecto al pasar el mouse */
+.table tbody tr:hover > td {
+  background-color: #E5E7E9 !important;
+}
+
+/* ========================================================= */
+/* BOTÓN NUEVO TIPO PRODUCTO                                 */
+/* ========================================================= */
+
+.btn-nueva-tipo-producto {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  color: #FFFFFF;
+}
+
+.btn-nueva-tipo-producto:hover {
+  background-color: #D94D1E;
+  border-color: #D94D1E;
+  color: #FFFFFF;
+}
+
+.btn-nueva-tipo-producto:focus {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+}
+
+/* ========================================================= */
+/* TIPO PRODUCTO - MODALES                                   */
+/* ========================================================= */
+
+/* Encabezados */
+#ActualizarModal .modal-header,
+#ModalGuardar .modal-header {
+  background-color: #F7F7F8;
+  border-top: none;
+  border-bottom: 2px solid #F78055;
+}
+
+/* Campos de texto */
+#ActualizarModal .form-control:focus,
+#ModalGuardar .form-control:focus {
+  border-color: #F78055;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+  outline: 0;
+}
+
+/* Estados del campo al guardar */
+#ModalGuardar .form-control.is-valid {
+  border-color: #198754;
+  box-shadow: none;
+}
+
+#ModalGuardar .form-control.is-invalid {
+  border-color: #dc3545;
+  box-shadow: none;
+}
+
+/* Dropdown de categorías */
+#ActualizarModal .dropdown > .btn,
+#ModalGuardar .dropdown > .btn {
+  border-color: #DEE2E6 !important;
+  color: #6C757D !important;
+  background-color: #FFFFFF !important;
+}
+
+#ActualizarModal .dropdown > .btn:focus,
+#ModalGuardar .dropdown > .btn:focus {
+  border-color: #F78055 !important;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25) !important;
+  outline: 0;
+}
+
+/* Lista del dropdown */
+#ActualizarModal .dropdown-menu,
+#ModalGuardar .dropdown-menu {
+  border: 1px solid #E5E7E9;
+  border-radius: 7px;
+  box-shadow: 0 4px 12px rgba(52, 58, 64, 0.10);
+}
+
+/* Elementos del dropdown */
+#ActualizarModal .dropdown-item,
+#ModalGuardar .dropdown-item {
+  color: #343A40;
+}
+
+#ActualizarModal .dropdown-item:hover,
+#ModalGuardar .dropdown-item:hover {
+  background-color: #F7F7F8;
+}
+
+/* Checkbox */
+#ActualizarModal .form-check-input:checked,
+#ModalGuardar .form-check-input:checked {
+  background-color: #F15A24;
+  border-color: #F15A24;
+}
+
+#ActualizarModal .form-check-input:focus,
+#ModalGuardar .form-check-input:focus {
+  border-color: #F78055;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+}
+
+/* Botón Actualizar */
+#ActualizarModal button[type="submit"] {
+  background-color: #F15A24;
+  border-color: #F15A24;
+}
+
+#ActualizarModal button[type="submit"]:hover {
+  background-color: #D94D1E;
+  border-color: #D94D1E;
+}
+
+#ActualizarModal button[type="submit"]:disabled {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  opacity: 0.55;
+}
+
+/* Botón Crear */
+#ModalGuardar button[type="submit"] {
+  background-color: #F15A24;
+  border-color: #F15A24;
+}
+
+#ModalGuardar button[type="submit"]:hover {
+  background-color: #D94D1E;
+  border-color: #D94D1E;
+}
+
+#ModalGuardar button[type="submit"]:disabled {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  opacity: 0.55;
+}
+
+/* Botones Cerrar */
+#ActualizarModal #cerrarActualizar,
+#ModalGuardar #cerrarGuardar {
+  background-color: #6C757D;
+  border-color: #6C757D;
+}
+
+#ActualizarModal #cerrarActualizar:hover,
+#ModalGuardar #cerrarGuardar:hover {
+  background-color: #5C636A;
+  border-color: #5C636A;
+}
+
+/* ========================================================= */
+/* TIPO PRODUCTO - MODAL DETALLE                             */
+/* ========================================================= */
+
+#DetalleProveedorModal .modal-content {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Encabezado */
+#DetalleProveedorModal .modal-header {
+  background-color: #F7F7F8;
+  border-bottom: 2px solid #F78055;
+}
+
+/* Tarjeta de información principal */
+#DetalleProveedorModal .card {
+  background-color: #F7F7F8;
+  border: 1px solid #E5E7E9;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+/* Tarjetas de categorías */
+#DetalleProveedorModal .row .card:hover {
+  border-color: #F15A24;
+  box-shadow: 0 3px 10px rgba(52, 58, 64, 0.07);
+}
+
+/* Etiqueta pequeña */
+#DetalleProveedorModal small {
+  color: #747B82 !important;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* Títulos */
+#DetalleProveedorModal h3,
+#DetalleProveedorModal h5,
+#DetalleProveedorModal h6 {
+  color: #343A40;
+}
+
+/* Título "Categorías asociadas" */
+#DetalleProveedorModal .modal-body > div > div:nth-child(2) h5 {
+  padding-left: 10px;
+  border-left: 3px solid #F15A24;
+}
+
+/* Texto secundario */
+#DetalleProveedorModal .text-secondary {
+  color: #747B82 !important;
+}
+
+/* Badge de cantidad */
+#DetalleProveedorModal .bg-secondary-subtle {
+  background-color: #E9EAEC !important;
+  color: #5F666D !important;
+}
+
+/* Estado activo */
+#DetalleProveedorModal .bg-success-subtle {
+  background-color: #E8F5EE !important;
+}
+
+/* Estado inactivo */
+#DetalleProveedorModal .bg-danger-subtle {
+  background-color: #FBEAEC !important;
+}
+
+/* Pie del modal */
+#DetalleProveedorModal .modal-footer {
+  background-color: #F7F7F8;
+  border-top: 1px solid #E5E7E9;
+}
+
+/* Botón cerrar */
+#DetalleProveedorModal .modal-footer .btn-secondary {
+  background-color: #6C757D;
+  border-color: #6C757D;
+}
+
+#DetalleProveedorModal .modal-footer .btn-secondary:hover {
+  background-color: #5C636A;
+  border-color: #5C636A;
+}
+
+/* ========================================================= */
+/* BOTÓN X - ELIMINAR FOCUS AZUL                             */
+/* ========================================================= */
+
+.modal .btn-close:focus,
+.modal .btn-close:active,
+.modal .btn-close:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ========================================================= */
+/* AUTOCOMPLETADO - INPUTS                                   */
+/* ========================================================= */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #343A40 !important;
+  caret-color: #343A40 !important;
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* ========================================================= */
+/* SELECT - OPCIONES                                         */
+/* ========================================================= */
+
+.form-select {
+  cursor: pointer;
+}
+
+/* Opción al pasar el cursor o seleccionarla */
+.form-select option:hover,
+.form-select option:checked {
+  background-color: #f87919 !important;
+  color: #333333 !important;
+}
+
+.form-select:focus {
+  border-color: #F28C28 !important;
+  box-shadow: 0 0 0 0.20rem rgba(242, 140, 40, 0.20) !important;
+}

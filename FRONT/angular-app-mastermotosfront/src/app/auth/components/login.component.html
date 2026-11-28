@@ -1,0 +1,150 @@
+<div class="login-page">
+
+  <!-- ESQUINA SUPERIOR IZQUIERDA -->
+<div class="esquina esquina-superior">
+  <span class="triangulo-naranja"></span>
+  <span class="banda-grafito"></span>
+  <span class="detalle-naranja"></span>
+</div>
+
+  <!-- ESQUINA INFERIOR DERECHA -->
+  <div class="esquina esquina-inferior">
+    <span class="triangulo-grafito"></span>
+  <span class="banda-naranja"></span>
+  <span class="detalle-naranja-inferior"></span>
+  </div>
+
+<!-- FRANJAS DEL FONDO -->
+<div class="franjas-fondo">
+  <span class="franja franja-1"></span>
+  <span class="franja franja-2"></span>
+  <span class="franja franja-3"></span>
+  <span class="franja franja-4"></span>
+  <span class="franja franja-5"></span>
+  <span class="franja franja-6"></span>
+</div>
+
+  <!-- TARJETA PRINCIPAL -->
+  <div class="login-card">
+
+<!-- PANEL IZQUIERDO -->
+<section class="panel-izquierdo">
+
+  <img
+    src="/moto2.jpg"
+    alt="Motocicleta deportiva negra y naranja"
+    class="imagen-moto"
+  >
+
+</section>
+
+
+    <!-- PANEL DERECHO -->
+    <section class="panel-derecho">
+
+      <div class="formulario-contenedor">
+
+        <!-- CABECERA -->
+        <div class="formulario-header">
+
+          <h1>Iniciar sesión</h1>
+          <p>Accede a tu cuenta para continuar</p>
+
+        </div>
+
+
+        <!-- FORMULARIO -->
+        <form
+          (ngSubmit)="onSubmit()"
+          class="formulario-login"
+        >
+
+          <!-- USUARIO -->
+          <div class="campo-grupo">
+
+            <label for="nombreUsuario">
+              Nombre de usuario
+            </label>
+
+            <div class="campo-input">
+
+              <i class="fa-solid fa-user"></i>
+
+              <input
+                id="nombreUsuario"
+                name="nombreUsuario"
+                type="text"
+                placeholder="Usuario"
+                autocomplete="username"
+                [(ngModel)]="usario.nombreusuario"
+              >
+
+            </div>
+
+          </div>
+
+
+          <!-- CONTRASEÑA -->
+          <div class="campo-grupo">
+
+            <label for="password">
+              Contraseña
+            </label>
+
+            <div class="campo-input">
+
+              <i class="fa-solid fa-lock"></i>
+
+              <input
+                id="password"
+                name="password"
+                [type]="mostrarPassword ? 'text' : 'password'"
+                placeholder="Contraseña"
+                autocomplete="current-password"
+                [(ngModel)]="usario.password"
+              >
+
+              <button
+                type="button"
+                class="btn-mostrar-password"
+                (click)="mostrarPassword = !mostrarPassword"
+                [attr.aria-label]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              >
+                <i
+                  [class]="mostrarPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"
+                ></i>
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- BOTÓN -->
+          <button
+            type="submit"
+            class="btn-ingresar"
+          >
+
+            <i class="fa-solid fa-right-to-bracket"></i>
+
+            <span>Ingresar</span>
+
+          </button>
+
+        </form>
+
+        <div class="formulario-footer">
+          <span></span>
+          <p>MASTER MOTOS</p>
+          <span></span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</div>
+

@@ -1,0 +1,786 @@
+
+/* ========================================================= */
+/* MASTER MOTOS - ESTILOS DEL LOGIN                          */
+/* ========================================================= */
+
+
+/* ========================================================= */
+/* 1. FONDO GENERAL                                          */
+/* ========================================================= */
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 35px 20px;
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 170px,
+      rgba(222, 223, 227, 0.48) 170px,
+      rgba(222, 223, 227, 0.48) 300px,
+      transparent 300px,
+      transparent 430px
+    ),
+    linear-gradient(
+      135deg,
+      #f5f5f6,
+      #ffffff 50%,
+      #f7f7f8
+    );
+}
+
+
+/* ========================================================= */
+/* 2. DECORACIÓN DE LAS ESQUINAS                              */
+/* ========================================================= */
+
+.esquina {
+  position: absolute;
+
+  width: 440px;
+  height: 370px;
+
+  pointer-events: none;
+  z-index: 1;
+
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------------------- */
+/* 2.1 ESQUINA SUPERIOR IZQUIERDA                             */
+/* --------------------------------------------------------- */
+
+.esquina-superior {
+  top: 0;
+  left: 0;
+}
+
+
+/* Triángulo naranja */
+
+.triangulo-naranja {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  border-top: 190px solid #ff7800;
+  border-right: 195px solid transparent;
+}
+
+
+/* Banda grafito */
+
+.banda-grafito {
+  position: absolute;
+
+  width: 460px;
+  height: 58px;
+
+  top: 50px;
+  left: -155px;
+
+  background: #303238;
+
+  transform: rotate(-45deg);
+}
+
+
+/* Detalle naranja */
+
+.detalle-naranja {
+  position: absolute;
+
+  width: 310px;
+  height: 34px;
+
+  top: 30px;
+  left: 40px;
+
+  background: #ff7800;
+
+  transform: rotate(-45deg);
+
+  border-radius: 6px;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    8% 100%
+  );
+}
+
+
+/* --------------------------------------------------------- */
+/* 2.2 ESQUINA INFERIOR DERECHA                               */
+/* --------------------------------------------------------- */
+
+.esquina-inferior {
+  right: 0;
+  bottom: 0;
+
+  transform: rotate(180deg);
+}
+
+
+/* Triángulo grafito */
+
+.triangulo-grafito {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  border-top: 190px solid #303238;
+  border-right: 195px solid transparent;
+}
+
+
+/* Banda naranja */
+
+.banda-naranja {
+  position: absolute;
+
+  width: 460px;
+  height: 58px;
+
+  top: 50px;
+  left: -155px;
+
+  background: #ff7800;
+
+  transform: rotate(-45deg);
+}
+
+
+/* Detalle grafito */
+
+.detalle-naranja-inferior {
+  position: absolute;
+
+  width: 310px;
+  height: 34px;
+
+  top: 30px;
+  left: 40px;
+
+  background: #303238;
+
+  transform: rotate(-45deg);
+
+  border-radius: 6px;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    8% 100%
+  );
+}
+
+
+/* ========================================================= */
+/* 3. LÍNEAS DECORATIVAS DEL FONDO                            */
+/* ========================================================= */
+
+.franjas-fondo {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+  overflow: hidden;
+}
+
+
+/* Estilo general de las líneas */
+
+.franja {
+  position: absolute;
+
+  display: block;
+
+  height: 3px;
+
+  border-radius: 2px;
+
+  transform: rotate(-45deg);
+  transform-origin: left center;
+}
+
+
+/* ========================================================= */
+/* 3.1 LÍNEA NARANJA - SUPERIOR IZQUIERDA                     */
+/* ========================================================= */
+
+.franja-1 {
+width: 550px;
+  left: 7vw;
+  top: 40vh;
+
+  background: #ff7800;
+}
+
+/* ========================================================= */
+/* 3.2 LÍNEA GRIS - SUPERIOR IZQUIERDA                        */
+/* ========================================================= */
+
+.franja-5 {
+  width: 260px;
+  left: 18vw;
+  top: 13.5vh;
+  background: #b8b9bd;
+}
+
+
+/* ========================================================= */
+/* 3.3 LÍNEA GRIS - SUPERIOR DERECHA                          */
+/* ========================================================= */
+
+.franja-2 {
+  width: 240px;
+  left: 0vw;
+  top: 100vh;
+
+  background: #b8b9bd;
+}
+
+
+/* ========================================================= */
+/* 3.4 LÍNEA GRIS - INFERIOR IZQUIERDA                        */
+/* ========================================================= */
+
+.franja-3 {
+  width: 560px;
+  left: 80vw;
+  top: 45vh;
+
+  background: #b8b9bd;
+}
+
+
+
+/* ========================================================= */
+/* 3.5 LÍNEA NARANJA - INFERIOR DERECHA                       */
+/* ========================================================= */
+
+.franja-4 {
+  width: 450px;
+  left: 75vw;
+  top: 100vh;
+
+  background: #ff7800;
+}
+
+
+/* ========================================================= */
+/* 3.6 LÍNEA GRIS - INFERIOR DERECHA                         */
+/* ========================================================= */
+
+.franja-6 {
+  width: 200px;
+
+  left: 93vw;
+  top: 79vh;
+
+  background: #aeb0b5;
+}
+
+/* ========================================================= */
+/* 4. TARJETA PRINCIPAL                                      */
+/* ========================================================= */
+
+.login-card {
+  width: 100%;
+  max-width: 1100px;
+
+  min-height: 610px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  position: relative;
+  z-index: 2;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+  overflow: hidden;
+
+  box-shadow:
+    0 15px 45px rgba(35, 35, 35, 0.15);
+}
+
+
+/* ========================================================= */
+/* PANEL IZQUIERDO - SOLO IMAGEN                              */
+/* ========================================================= */
+
+.panel-izquierdo {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+  margin: 0;
+
+  overflow: hidden;
+
+  display: block;
+
+  background: #ffffff;
+}
+
+
+/* ========================================================= */
+/* IMAGEN DE LA MOTOCICLETA                                   */
+/* ========================================================= */
+
+.imagen-moto {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+
+  filter: none;
+}
+
+
+/* ========================================================= */
+/* 9. PANEL DERECHO                                          */
+/* ========================================================= */
+
+.panel-derecho {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 45px;
+
+  background: #ffffff;
+}
+
+
+/* Contenedor del formulario */
+
+.formulario-contenedor {
+  width: 100%;
+  max-width: 370px;
+}
+
+
+/* ========================================================= */
+/* 10. CABECERA DEL FORMULARIO                               */
+/* ========================================================= */
+
+.formulario-header {
+  text-align: center;
+
+  margin-bottom: 38px;
+}
+
+
+/* Icono de inicio de sesión */
+
+.icono-login {
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 20px;
+
+  border-radius: 18px;
+
+  background: #fff1e7;
+  color: #f56a00;
+
+  font-size: 27px;
+}
+
+
+/* Título */
+
+.formulario-header h1 {
+  color: #303238;
+
+  font-size: 29px;
+  font-weight: 700;
+
+  margin-bottom: 10px;
+}
+
+
+/* Descripción */
+
+.formulario-header p {
+  color: #929292;
+
+  font-size: 14px;
+
+  margin: 0;
+}
+
+
+/* ========================================================= */
+/* 11. FORMULARIO                                            */
+/* ========================================================= */
+
+.formulario-login {
+  display: flex;
+  flex-direction: column;
+
+  gap: 23px;
+}
+
+
+/* Grupo de cada campo */
+
+.campo-grupo {
+  width: 100%;
+}
+
+
+/* Etiquetas */
+
+.campo-grupo label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #424242;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* Contenedor de los inputs */
+
+.campo-input {
+  width: 100%;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 15px;
+
+  border: 1px solid #dedede;
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  transition: all 0.25s ease;
+}
+
+
+/* Efecto al seleccionar el input */
+
+.campo-input:focus-within {
+  border-color: #f56a00;
+
+  box-shadow:
+    0 0 0 3px rgba(245, 106, 0, 0.10);
+}
+
+
+/* Iconos de los campos */
+
+.campo-input > i {
+  color: #929292;
+  font-size: 16px;
+}
+
+
+/* Inputs */
+
+.campo-input input {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #303238;
+  font-size: 14px;
+}
+
+/* ========================================================= */
+/* AUTOCOMPLETADO DEL NAVEGADOR                               */
+/* ========================================================= */
+
+.campo-input input:-webkit-autofill,
+.campo-input input:-webkit-autofill:hover,
+.campo-input input:-webkit-autofill:focus,
+.campo-input input:-webkit-autofill:active {
+
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+
+  -webkit-text-fill-color: #303238 !important;
+
+  caret-color: #303238;
+
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+
+/* Placeholder */
+
+.campo-input input::placeholder {
+  color: #aaaaaa;
+}
+
+
+/* ========================================================= */
+/* 12. MOSTRAR / OCULTAR CONTRASEÑA                           */
+/* ========================================================= */
+
+.btn-mostrar-password {
+  border: none;
+  background: transparent;
+
+  color: #929292;
+  font-size: 16px;
+
+  cursor: pointer;
+
+  padding: 5px;
+}
+
+.btn-mostrar-password:hover {
+  color: #f56a00;
+}
+
+
+/* ========================================================= */
+/* 13. BOTÓN INGRESAR                                        */
+/* ========================================================= */
+
+.btn-ingresar {
+  width: 100%;
+  height: 52px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 11px;
+
+  margin-top: 10px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: #f56a00;
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+
+/* Efecto hover */
+
+.btn-ingresar:hover {
+  background: #df5d00;
+
+  box-shadow:
+    0 6px 15px rgba(245, 106, 0, 0.22);
+
+  transform: translateY(-2px);
+}
+
+
+/* Efecto al presionar */
+
+.btn-ingresar:active {
+  transform: translateY(0);
+}
+
+
+/* Icono del botón */
+
+.btn-ingresar i {
+  font-size: 16px;
+}
+
+
+/* ========================================================= */
+/* 14. PIE DEL FORMULARIO                                    */
+/* ========================================================= */
+
+.formulario-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 45px;
+}
+
+.formulario-footer span {
+  width: 30px;
+  height: 1px;
+
+  background: #e2e2e2;
+}
+
+.formulario-footer p {
+  margin: 0;
+
+  color: #aaaaaa;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+
+/* ========================================================= */
+/* 15. RESPONSIVE - TABLET                                   */
+/* ========================================================= */
+
+@media (max-width: 900px) {
+
+  .login-card {
+    max-width: 750px;
+    min-height: 560px;
+  }
+
+  .panel-izquierdo {
+    padding: 35px 22px 25px;
+  }
+
+  .panel-derecho {
+    padding: 35px 25px;
+  }
+
+  .marca-texto h2 {
+    font-size: 23px;
+  }
+
+  .imagen-moto {
+    width: 125%;
+  }
+
+  .franja {
+    transform: rotate(-45deg) scale(0.85);
+  }
+
+}
+
+
+/* ========================================================= */
+/* 16. RESPONSIVE - MÓVILES                                  */
+/* ========================================================= */
+
+@media (max-width: 650px) {
+
+  .login-page {
+    padding: 25px 15px;
+  }
+
+  .login-card {
+    max-width: 430px;
+
+    grid-template-columns: 1fr;
+  }
+
+  .panel-izquierdo {
+    min-height: 280px;
+
+    padding: 25px;
+  }
+
+  .moto-contenedor {
+    height: 175px;
+  }
+
+  .imagen-moto {
+    width: 90%;
+    max-height: 190px;
+  }
+
+  .detalle-panel {
+    display: none;
+  }
+
+  .panel-derecho {
+    padding: 40px 30px;
+  }
+
+  .formulario-header {
+    margin-bottom: 28px;
+  }
+
+  .formulario-footer {
+    margin-top: 30px;
+  }
+
+  .esquina {
+    opacity: 0.7;
+  }
+
+  .franja {
+    opacity: 0.75;
+    transform: rotate(-45deg) scale(0.65);
+  }
+
+}
+
+
+/* ========================================================= */
+/* 17. RESPONSIVE - PANTALLAS PEQUEÑAS                       */
+/* ========================================================= */
+
+@media (max-width: 380px) {
+
+  .marca-texto h2 {
+    font-size: 21px;
+  }
+
+  .panel-derecho {
+    padding: 35px 20px;
+  }
+
+}
+
+
+
+  
+

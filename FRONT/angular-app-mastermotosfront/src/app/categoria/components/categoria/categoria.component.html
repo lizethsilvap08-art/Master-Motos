@@ -1,0 +1,419 @@
+<div class="container mt-2">
+  <div class="mx-auto" style="max-width: 1050px;">
+
+    <!-- Título y botón -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0 fw-semibold">Categorías</h3>
+
+      <button
+        type="button"
+        class="btn btn-nueva-categoria px-4 rounded-3 shadow-sm"
+        data-bs-toggle="modal"
+        data-bs-target="#ModalGuardar">
+        <span style="position: relative; top: -1px;">
+          Nueva categoría
+        </span>
+      </button>
+    </div>
+
+    <!-- Tabla -->
+    <div class="border rounded-3 shadow-sm overflow-hidden">
+      <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+          <thead class="table-light">
+            <tr>
+
+              <th class="py-3 ps-3 text-secondary fw-medium">
+                Nombre
+              </th>
+
+              <th class="py-3 text-center text-secondary fw-medium">
+                Tipos de productos asociados
+              </th>
+
+              <th class="py-3 pe-3 text-end text-secondary fw-medium">
+                Acciones
+              </th>
+
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="let categ of categoria"
+              class="border-top">
+
+              <!-- Nombre -->
+              <td class="py-3 ps-3">
+                <span class="fw-semibold">
+                  {{ categ.nombre }}
+                </span>
+              </td>
+
+              <!-- Tipos de productos -->
+              <td class="py-3 text-center">
+                <span class="badge bg-secondary-subtle text-secondary-emphasis">
+                  {{ categ.tipoProducto.length || 0 }} Tipo productos
+                </span>
+              </td>
+
+              <!-- Acciones -->
+              <td class="py-3 pe-3">
+                <div class="d-flex justify-content-end align-items-center gap-3">
+
+                  <!-- Ver detalles -->
+                  <button
+                    class="btn border-0 bg-transparent p-0"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#DetalleProveedorModal"
+                    (click)="verDetalles(categ)"
+                    title="Ver detalles">
+
+                    <img
+                      src="/detalles.png"
+                      alt="Detalles"
+                      width="28"
+                      height="28">
+
+                  </button>
+
+                  <!-- Eliminar -->
+                  <button
+                    class="btn border-0 bg-transparent p-0"
+                    type="button"
+                    (click)="eliminar(categ.idCategoria)"
+                    title="Eliminar">
+
+                    <img
+                      src="/Borrar.png"
+                      alt="Eliminar"
+                      width="28"
+                      height="28">
+
+                  </button>
+
+                  <!-- Actualizar -->
+                  <button
+                    class="btn border-0 bg-transparent p-0"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#ActualizarModal"
+                    (click)="consultarById(categ.idCategoria)"
+                    title="Editar">
+
+                    <img
+                      src="/icons8-editar-48.png"
+                      alt="Editar"
+                      width="28"
+                      height="28">
+
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Actualizar -->
+<div class="modal fade" id="ActualizarModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-="ActualizarModalLabel" aria-hidden="true">
+  <div class="modal-dialog" style="max-width: 550px;">
+    <div class="modal-content" style="min-height: 300px;">
+
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="ActualizarModalLabel">
+          Actualizar categoria
+        </h1>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body d-flex flex-column" style="min-height: 230px;">
+        <form (ngSubmit)="actualizar()" [formGroup]="actualizarForm" class="d-flex flex-column flex-grow-1" >
+
+          <div class="d-flex flex-column flex-grow-1">
+            <label for="floatingNombre2" class="col-form-label" style="margin-left: 26px;">Nombre:</label>
+
+            <input
+              formControlName="nombre"
+              id="floatingNombre2"
+              type="text"
+              class="form-control"
+              style="height: 55px; width: 90%; margin: 0 auto;"
+              placeholder="Nombre"
+              [class.is-invalid]="
+                actualizarForm.get('nombre')?.invalid &&
+                actualizarForm.get('nombre')?.touched">
+            <div class="invalid-feedback">
+              Por favor ingrese un nombre.
+            </div>
+          </div>
+          <div class="modal-footer mt-auto d-flex justify-content-end gap-2 pe-0" style="padding: 16px 16px 4px;">
+            <button
+              type="button"
+              id="cerrarActualizar"
+              class="btn btn-secondary px-4 rounded-3 shadow-sm"
+              style="height: 42px; width: 100px;"
+              data-bs-dismiss="modal"
+              (click)="limpiarFormulario()">
+              <span style="position: relative; top: -1px;"> Cerrar</span>
+            </button>
+            
+            <button type="submit" 
+            class="btn btn-primary px-4 rounded-3 shadow-sm"
+              style="height: 42px; width: 110px; padding: 0; display: inline-flex; align-items: center; justify-content: center;"
+              [disabled]="
+               actualizarForm.get('nombre')?.value?.trim() ===
+               nombreOriginal.trim() ||
+                actualizarForm.get('nombre')?.invalid">
+              <span style="position: relative; top: -1px;">Actualizar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Guardar -->
+<div
+  class="modal fade"
+  id="ModalGuardar"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+  tabindex="-1"
+  aria-labelledby="ModalGuardarLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" style="max-width: 550px;">
+    <div class="modal-content" style="min-height: 300px;">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="ModalGuardarLabel">Nueva categoria</h1>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close">
+        </button>
+      </div>
+      <div class="modal-body d-flex flex-column" style="min-height: 230px;">
+        <form
+          (ngSubmit)="guardar()"
+          [formGroup]="guardarForm"
+          class="d-flex flex-column flex-grow-1">
+          <!-- Nombre -->
+          <div class="mb-3">
+            <label
+              for="floatingNombre1"
+              class="col-form-label"
+              style="margin-left: 26px;">
+              Nombre de la categoria:
+            </label>
+            <input
+              formControlName="nombre"
+              id="floatingNombre1"
+              class="form-control"
+              style="height: 48px; width: 90%; margin: 0 auto;"
+              placeholder="Nombre"
+              [class.is-invalid]="
+                guardarForm.get('nombre')?.invalid &&
+                guardarForm.get('nombre')?.touched"
+              [class.is-valid]="
+                !guardarForm.get('nombre')?.invalid &&
+                guardarForm.get('nombre')?.touched">
+            <div class="invalid-feedback" style="width: 90%; margin: 0 auto;">
+              Por favor ingrese un nombre.
+            </div>
+            <div class="valid-feedback" style="width: 90%; margin: 0 auto;">
+              ¡Se ve bien!
+            </div>
+          </div>
+          <!-- Botones -->
+          <div
+            class="modal-footer mt-auto d-flex justify-content-end gap-2 pe-0"
+            style="padding: 16px 16px 4px;">
+            <button
+              type="button"
+              id="cerrarGuardar"
+              class="btn btn-secondary px-4 rounded-3 shadow-sm"
+              style="height: 42px; width: 100px;"
+              data-bs-dismiss="modal">
+              <span style="position: relative; top: -1px;"
+              (click)="limpiarFormulario()">
+                Cerrar
+              </span>
+            </button>
+            <button
+              type="submit"
+              class="btn btn-primary px-4 rounded-3 shadow-sm"
+              style="height: 42px; width: 100px;"
+              [disabled]="guardarForm.invalid">
+              <span style="position: relative; top: -1px;">
+                Crear
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Detalle de la categoría -->
+<div
+  class="modal fade"
+  id="DetalleProveedorModal"
+  tabindex="-1"
+  aria-labelledby="DetalleProveedorModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+    <div class="modal-content">
+
+      <!-- Encabezado -->
+      <div class="modal-header">
+
+        <div>
+          <h5 class="modal-title mb-0">
+            Detalle de la categoría
+          </h5>
+
+          <p class="text-secondary small mb-0">
+            Información y tipos de productos asociados
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Cerrar">
+        </button>
+
+      </div>
+
+      <!-- Contenido -->
+      <div class="modal-body p-3">
+
+        <div *ngIf="categSeleccionado as categ">
+
+          <!-- Información de la categoría -->
+          <div class="card mb-4">
+
+            <div class="card-body">
+
+              <div class="row align-items-center">
+
+                <div class="col-12">
+
+                  <small>
+                    NOMBRE DE LA CATEGORÍA
+                  </small>
+
+                  <h3 class="fw-semibold mb-0">
+                    {{ categ.nombre }}
+                  </h3>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Tipos de productos asociados -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <h5 class="fw-semibold mb-0">
+              Tipos de productos asociados
+            </h5>
+
+            <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill">
+              {{ categ.tipoProducto.length || 0 }}
+            </span>
+
+          </div>
+
+
+          <!-- Lista de tipos de productos -->
+          <div
+            class="row g-3"
+            *ngIf="categ.tipoProducto.length; else sinTipos">
+
+            <div
+              class="col-12 col-md-6"
+              *ngFor="let tipo of categ.tipoProducto">
+
+              <div class="card tarjeta-detalle h-100">
+
+                <div class="card-body d-flex align-items-center">
+
+                  <h6 class="mb-0">
+                    {{ tipo.nombre }}
+                  </h6>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Sin tipos de productos -->
+          <ng-template #sinTipos>
+
+            <div class="card tarjeta-detalle">
+
+              <div class="card-body">
+
+                <p class="text-secondary mb-0">
+                  Esta categoría no tiene tipos de productos asociados.
+                </p>
+
+              </div>
+
+            </div>
+
+          </ng-template>
+
+        </div>
+
+      </div>
+
+
+      <!-- Pie del modal -->
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal">
+
+          Cerrar
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,330 @@
+/* ========================================================= */
+/* MARCAS DE REPUESTOS - TABLA                               */
+/* ========================================================= */
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid #C5C9CE !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.table thead {
+  background-color: #E9EAEC;
+}
+
+.table thead th {
+  background-color: transparent !important;
+  color: #343A40 !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid #C5C9CE !important;
+}
+
+.table tbody td {
+  border-bottom: 1px solid #E5E7E9;
+  color: #343A40;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+.table tbody tr:hover > td:first-child {
+  border-left: 3px solid #a0a0a0 !important;
+}
+
+.table tbody tr:hover > td {
+  background-color: #E5E7E9 !important;
+}
+
+/* ========================================================= */
+/* BOTÓN NUEVA MARCA DE REPUESTO                             */
+/* ========================================================= */
+
+.btn-nueva-marca-repuesto {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  color: #FFFFFF;
+}
+
+.btn-nueva-marca-repuesto:hover {
+  background-color: #D94D1E;
+  border-color: #D94D1E;
+  color: #FFFFFF;
+}
+
+.btn-nueva-marca-repuesto:focus {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+}
+
+/* ========================================================= */
+/* MODALES - MARCAS DE REPUESTOS                             */
+/* ========================================================= */
+
+/* Encabezados */
+#ActualizarModal .modal-header,
+#ModalGuardar .modal-header {
+  background-color: #F7F7F8;
+  border-top: none;
+  border-bottom: 2px solid #F78055;
+}
+
+
+/* ========================================================= */
+/* CAMPOS DE TEXTO                                           */
+/* ========================================================= */
+
+#ActualizarModal .form-control:focus,
+#ModalGuardar .form-control:focus {
+  border-color: #F78055;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+  outline: 0;
+}
+
+#ModalGuardar .form-control.is-valid {
+  border-color: #198754;
+  box-shadow: none;
+}
+
+#ModalGuardar .form-control.is-invalid {
+  border-color: #dc3545;
+  box-shadow: none;
+}
+
+
+/* ========================================================= */
+/* LISTA DESPLEGABLE DE PROVEEDORES                          */
+/* ========================================================= */
+
+#ActualizarModal .dropdown > .btn,
+#ModalGuardar .dropdown > .btn {
+  border-color: #DEE2E6 !important;
+  color: #6C757D !important;
+  background-color: #FFFFFF !important;
+}
+
+#ActualizarModal .dropdown > .btn:focus,
+#ModalGuardar .dropdown > .btn:focus {
+  border-color: #F78055 !important;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25) !important;
+  outline: 0;
+}
+
+#ActualizarModal .dropdown-menu,
+#ModalGuardar .dropdown-menu {
+  border: 1px solid #E5E7E9;
+  border-radius: 7px;
+  box-shadow: 0 4px 12px rgba(52, 58, 64, 0.10);
+}
+
+#ActualizarModal .dropdown-item,
+#ModalGuardar .dropdown-item {
+  color: #343A40;
+}
+
+#ActualizarModal .dropdown-item:hover,
+#ModalGuardar .dropdown-item:hover {
+  background-color: #F7F7F8;
+}
+
+
+/* ========================================================= */
+/* CASILLAS DE SELECCIÓN                                     */
+/* ========================================================= */
+
+#ActualizarModal .form-check-input:checked,
+#ModalGuardar .form-check-input:checked {
+  background-color: #F15A24;
+  border-color: #F15A24;
+}
+
+#ActualizarModal .form-check-input:focus,
+#ModalGuardar .form-check-input:focus {
+  border-color: #F78055;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+}
+
+
+/* ========================================================= */
+/* BOTÓN ACTUALIZAR                                          */
+/* ========================================================= */
+
+#ActualizarModal button[type="submit"] {
+  background-color: #F15A24;
+  border-color: #F15A24;
+}
+
+#ActualizarModal button[type="submit"]:hover {
+  background-color: #D94D1E;
+  border-color: #D94D1E;
+}
+
+#ActualizarModal button[type="submit"]:disabled {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  opacity: 0.55;
+}
+
+
+/* ========================================================= */
+/* BOTÓN CREAR                                               */
+/* ========================================================= */
+
+#ModalGuardar button[type="submit"] {
+  background-color: #F15A24;
+  border-color: #F15A24;
+}
+
+#ModalGuardar button[type="submit"]:hover {
+  background-color: #D94D1E;
+  border-color: #D94D1E;
+}
+
+#ModalGuardar button[type="submit"]:disabled {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  opacity: 0.55;
+}
+
+
+/* ========================================================= */
+/* BOTONES CERRAR                                            */
+/* ========================================================= */
+
+#ActualizarModal #cerrarActualizar,
+#ModalGuardar #cerrarGuardar {
+  background-color: #6C757D;
+  border-color: #6C757D;
+}
+
+#ActualizarModal #cerrarActualizar:hover,
+#ModalGuardar #cerrarGuardar:hover {
+  background-color: #5C636A;
+  border-color: #5C636A;
+}
+
+/* ========================================================= */
+/* MODAL DETALLE - MARCAS DE REPUESTOS                       */
+/* ========================================================= */
+
+/* Encabezado */
+#DetalleModal .modal-header {
+  background-color: #F7F7F8;
+  border-top: none;
+  border-bottom: 2px solid #F78055;
+}
+
+
+/* ========================================================= */
+/* TARJETAS                                                   */
+/* ========================================================= */
+
+#DetalleModal .card {
+  background-color: #F7F7F8;
+  border: 1px solid #E5E7E9;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+
+/* ========================================================= */
+/* HOVER SOLO EN TARJETAS DE PROVEEDORES                     */
+/* ========================================================= */
+
+#DetalleModal .row .card:hover {
+  border-color: #F15A24;
+  box-shadow: 0 3px 10px rgba(52, 58, 64, 0.07);
+}
+
+
+/* ========================================================= */
+/* ETIQUETAS                                                  */
+/* ========================================================= */
+
+#DetalleModal small {
+  color: #747B82 !important;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+
+/* ========================================================= */
+/* TÍTULOS                                                    */
+/* ========================================================= */
+
+#DetalleModal h6,
+#DetalleModal h5,
+#DetalleModal h3 {
+  color: #343A40;
+}
+
+
+/* ========================================================= */
+/* BOTÓN CERRAR                                               */
+/* ========================================================= */
+
+#DetalleModal .modal-footer .btn-secondary {
+  background-color: #6C757D;
+  border-color: #6C757D;
+}
+
+#DetalleModal .modal-footer .btn-secondary:hover {
+  background-color: #5C636A;
+  border-color: #5C636A;
+}
+
+/* ========================================================= */
+/* BOTÓN X - ELIMINAR FOCUS AZUL                             */
+/* ========================================================= */
+
+.modal .btn-close:focus,
+.modal .btn-close:active,
+.modal .btn-close:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ========================================================= */
+/* AUTOCOMPLETADO - INPUTS                                   */
+/* ========================================================= */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #343A40 !important;
+  caret-color: #343A40 !important;
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* ========================================================= */
+/* SELECT - OPCIONES                                         */
+/* ========================================================= */
+
+.form-select {
+  cursor: pointer;
+}
+
+/* Opción al pasar el cursor o seleccionarla */
+.form-select option:hover,
+.form-select option:checked {
+  background-color: #f87919 !important;
+  color: #333333 !important;
+}
+
+.form-select:focus {
+  border-color: #F28C28 !important;
+  box-shadow: 0 0 0 0.20rem rgba(242, 140, 40, 0.20) !important;
+}

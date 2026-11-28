@@ -1,0 +1,386 @@
+/* Fondo general de las tarjetas */
+#DetalleProductoModal .card {
+  background-color: #F7F7F8;
+  border: 1px solid #E5E7E9;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+/* Efecto sutil al pasar el cursor */
+#DetalleProductoModal .card:hover {
+  border-color: #F15A24;
+  box-shadow: 0 3px 10px rgba(52, 58, 64, 0.07);
+}
+
+/* Títulos de las secciones */
+#DetalleProductoModal .titulo-seccion {
+  color: #343A40;
+  font-weight: 600;
+  padding-left: 10px;
+  border-left: 3px solid #F15A24;
+}
+
+/* Etiquetas */
+#DetalleProductoModal small {
+  color: #747B82 !important;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* Valores */
+#DetalleProductoModal h6,
+#DetalleProductoModal h5 {
+  color: #343A40;
+}
+
+/* Encabezado */
+#DetalleProductoModal .modal-header {
+  background-color: #F7F7F8;
+  border-bottom: 2px solid #f78055;
+}
+
+/* Producto en cantidad mínima */
+.fila-stock-minimo > td {
+  background-color: #FFF3CD !important;
+}
+
+/* Producto por debajo de la cantidad mínima */
+.fila-stock-critico > td {
+  background-color: #F8D7DA !important;
+}
+
+.tarjeta-detalle {
+    height: 75px;
+}   
+
+/* Estilo general de las alertas */
+#DetalleProductoModal .alerta-stock {
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+/* Stock mínimo */
+#DetalleProductoModal .alerta-stock-minimo {
+  background-color: #FFF3CD;
+  border: 1px solid #F5D98A;
+  color: #805500;
+}
+
+/* Stock crítico */
+#DetalleProductoModal .alerta-stock-critico {
+  background-color: #F8D7DA;
+  border: 1px solid #E8A5AA;
+  color: #842029;
+}
+
+#DetalleProductoModal .alerta-stock i {
+  font-size: 1.1rem;
+  margin-top: 2px;
+}
+/* ================================================= */
+/* BUSCADOR */
+/* ================================================= */
+.buscador-productos {
+  position: relative;
+  width: 650px;
+  max-width: 65%;
+}
+
+.buscador-productos img {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  z-index: 2;
+  filter: grayscale(100%) opacity(60%);
+}
+
+.buscador-productos input {
+  height: 40px;
+  padding-left: 38px;
+  border: 1px solid #C5C9CE;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  box-shadow: 0 0 0 0.15rem rgba(133, 139, 145, 0.10);
+}
+
+.buscador-productos input:focus {
+  border-color: #f78055;
+  box-shadow: 0 0 0 0.25rem hwb(22 5% 1% / 0.25);
+  outline: 0;
+}
+
+/* Borde general de la tabla */
+.table {
+  border: 1px solid #C5C9CE !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+/* Encabezado */
+.table thead {
+  background-color: #E9EAEC;
+}
+
+.table thead th {
+  background-color: transparent !important;
+  color: #343A40 !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid #C5C9CE !important;
+}
+
+/* Fila normal */
+.table tbody tr:hover > td {
+  background-color: #E5E7E9 !important;
+}
+
+/* Fila con stock mínimo */
+.table tbody tr.fila-stock-minimo:hover > td {
+  background-color: #F3DFB5 !important;
+}
+
+/* Fila con stock crítico */
+.table tbody tr.fila-stock-critico:hover > td {
+  background-color: #F0CBCD !important;
+}
+
+/* Reserva espacio para los indicadores laterales */
+.table tbody tr > td:first-child {
+  border-left: 4px solid transparent;
+}
+
+/* Stock mínimo */
+.table tbody tr.fila-stock-minimo > td:first-child {
+  border-left: 4px solid #E99A20 !important;
+}
+
+/* Stock crítico */
+.table tbody tr.fila-stock-critico > td:first-child {
+  border-left: 4px solid #C83D48 !important;
+}
+
+/* Fila normal al pasar el cursor */
+.table tbody tr:not(.fila-stock-minimo):not(.fila-stock-critico):hover > td:first-child {
+  border-left: 4px solid #858B91 !important;
+}
+
+/*Eliminar
+/* Ventana de confirmación */
+.modal-confirmacion {
+  border-radius: 12px !important;
+  border: 1px solid #D9DDE1 !important;
+}
+
+/* Título */
+.titulo-confirmacion {
+  color: #343A40 !important;
+  font-weight: 600 !important;
+  font-size: 1.3rem !important;
+}
+
+/* Botón desactivar */
+.btn-confirmar-eliminar {
+  border-radius: 6px !important;
+  padding: 9px 20px !important;
+  font-weight: 500 !important;
+}
+
+/* Botón cancelar */
+.btn-cancelar-eliminar {
+  border-radius: 6px !important;
+  padding: 9px 20px !important;
+  font-weight: 500 !important;
+}
+
+/* Iconos de acciones */
+.table tbody td button img {
+  filter: grayscale(20%) opacity(85%);
+  transition: filter 0.2s ease;
+}
+
+/* Al pasar el cursor */
+.table tbody td button:hover img {
+  filter: grayscale(0%) opacity(100%);
+}
+
+/* Texto de referencia de los select vacíos */
+.form-select.texto-vacio {
+  color: #777777 !important;
+}
+
+/* Texto de los select cuando ya tienen una selección */
+.form-select:not(.texto-vacio) {
+  color: #333333 !important;
+}
+
+/* Opciones desplegables */
+.form-select option {
+  color: #333333;
+}
+
+/* Placeholders de inputs */
+.form-control::placeholder {
+  color: #777777;
+  opacity: 1;
+}
+
+/* ================================================= */
+/* ESTILO MODALES PRODUCTO */
+/* ================================================= */
+
+/* Línea superior naranja de los modales */
+#ModalGuardar .modal-header,
+#ActualizarModal .modal-header {
+  background-color: #F7F7F8;
+  border-top: none;
+  border-bottom: 2px solid #F78055;
+}
+
+
+/* ================================================= */
+/* FOCUS DE INPUTS Y SELECTS */
+/* ================================================= */
+
+/* Inputs y textarea */
+#ModalGuardar .form-control:focus,
+#ActualizarModal .form-control:focus {
+  border-color: #F78055;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+  outline: 0;
+}
+
+/* Selects */
+#ModalGuardar .form-select:focus,
+#ActualizarModal .form-select:focus {
+  border-color: #F78055;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+  outline: 0;
+}
+
+
+/* ================================================= */
+/* BOTÓN CREAR / ACTUALIZAR */
+/* ================================================= */
+
+#ModalGuardar button[type="submit"],
+#ActualizarModal button[type="submit"] {
+  background-color: #F15A24;
+  border-color: #F15A24;
+}
+
+/* Hover */
+#ModalGuardar button[type="submit"]:hover,
+#ActualizarModal button[type="submit"]:hover {
+  background-color: #D94D1E;
+  border-color: #D94D1E;
+}
+
+/* Cuando está deshabilitado */
+#ModalGuardar button[type="submit"]:disabled,
+#ActualizarModal button[type="submit"]:disabled {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  opacity: 0.55;
+}
+
+
+/* ================================================= */
+/* BOTÓN CERRAR */
+/* ================================================= */
+
+#ModalGuardar #cerrarGuardar,
+#ActualizarModal #cerrarActualizar {
+  background-color: #6C757D;
+  border-color: #6C757D;
+}
+
+/* Hover */
+#ModalGuardar #cerrarGuardar:hover,
+#ActualizarModal #cerrarActualizar:hover {
+  background-color: #5C636A;
+  border-color: #5C636A;
+}
+
+
+/* ================================================= */
+/* BOTÓN NUEVO PRODUCTO - FUERA DEL MODAL */
+/* ================================================= */
+
+.btn-nuevo-producto {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  color: #FFFFFF;
+}
+
+/* Hover */
+.btn-nuevo-producto:hover {
+  background-color: #D94D1E;
+  border-color: #D94D1E;
+  color: #FFFFFF;
+}
+
+/* Focus */
+.btn-nuevo-producto:focus {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+}
+
+/* ========================================================= */
+/* BOTÓN X - ELIMINAR FOCUS AZUL                             */
+/* ========================================================= */
+
+.modal .btn-close:focus,
+.modal .btn-close:active,
+.modal .btn-close:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ========================================================= */
+/* AUTOCOMPLETADO - INPUTS                                   */
+/* ========================================================= */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #343A40 !important;
+  caret-color: #343A40 !important;
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* ========================================================= */
+/* SELECT - OPCIONES                                         */
+/* ========================================================= */
+
+.form-select {
+  cursor: pointer;
+}
+
+/* Opción al pasar el cursor o seleccionarla */
+.form-select option:hover,
+.form-select option:checked {
+  background-color: #f87919 !important;
+  color: #333333 !important;
+}
+
+.form-select:focus {
+  border-color: #F28C28 !important;
+  box-shadow: 0 0 0 0.20rem rgba(242, 140, 40, 0.20) !important;
+}
+

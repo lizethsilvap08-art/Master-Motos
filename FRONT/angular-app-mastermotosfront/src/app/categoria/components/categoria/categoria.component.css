@@ -1,0 +1,331 @@
+/* ========================================================= */
+/* CATEGORÍAS - TABLA                                        */
+/* ========================================================= */
+
+
+/* Borde general de la tabla */
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid #C5C9CE !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+/* Encabezado */
+.table thead {
+  background-color: #E9EAEC;
+}
+
+.table thead th {
+  background-color: transparent !important;
+  color: #343A40 !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid #C5C9CE !important;
+}
+
+.table tbody td {
+  border-bottom: 1px solid #E5E7E9;
+  color: #343A40;   
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover > td:first-child {
+  border-left: 3px solid #a0a0a0 !important;
+}
+
+.table tbody tr:hover > td {
+  background-color: #E5E7E9 !important;
+}
+
+
+
+
+
+/* ========================================================= */
+/* BOTÓN NUEVA CATEGORÍA                                     */
+/* ========================================================= */
+
+.btn-nueva-categoria {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  color: #FFFFFF;
+}
+
+.btn-nueva-categoria:hover {
+  background-color: #D94D1E;
+  border-color: #D94D1E;
+  color: #FFFFFF;
+}
+
+.btn-nueva-categoria:focus {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+}
+
+
+/* ========================================================= */
+/* BADGE TIPOS DE PRODUCTOS                                  */
+/* ========================================================= */
+
+.table .badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.45rem 0.7rem;
+}
+
+
+/* ========================================================= */
+/* BOTONES DE ACCIONES                                       */
+/* ========================================================= */
+
+.table tbody td button {
+  transition: transform 0.15s ease;
+}
+
+.table tbody td button:hover {
+  transform: translateY(-1px);
+}
+
+.table tbody td button:focus {
+  box-shadow: none;
+}
+
+
+/* ========================================================= */
+/* MODAL ACTUALIZAR - CATEGORÍAS                              */
+/* ========================================================= */
+
+#ActualizarModal .modal-header {
+  background-color: #F7F7F8;
+  border-top: none;
+  border-bottom: 2px solid #F78055;
+}
+
+
+/* Campo */
+#ActualizarModal .form-control:focus {
+  border-color: #F78055;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+  outline: 0;
+}
+
+
+/* Botón actualizar */
+#ActualizarModal button[type="submit"] {
+  background-color: #F15A24;
+  border-color: #F15A24;
+}
+
+#ActualizarModal button[type="submit"]:hover {
+  background-color: #D94D1E;
+  border-color: #D94D1E;
+}
+
+#ActualizarModal button[type="submit"]:disabled {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  opacity: 0.55;
+}
+
+
+/* Botón cerrar */
+#ActualizarModal #cerrarActualizar {
+  background-color: #6C757D;
+  border-color: #6C757D;
+}
+
+#ActualizarModal #cerrarActualizar:hover {
+  background-color: #5C636A;
+  border-color: #5C636A;
+}
+
+
+/* Título de sección */
+#ActualizarModal .titulo-seccion {
+  color: #343A40;
+  font-weight: 600;
+  padding-left: 10px;
+  border-left: 3px solid #F15A24;
+}
+
+/* ========================================================= */
+/* MODAL DETALLE - CATEGORÍAS                                */
+/* ========================================================= */
+
+#DetalleProveedorModal .modal-header {
+  background-color: #F7F7F8;
+  border-top: none;
+  border-bottom: 2px solid #F78055;
+}
+
+
+/* ========================================================= */
+/* TARJETAS                                                   */
+/* ========================================================= */
+
+#DetalleProveedorModal .card {
+  background-color: #F7F7F8;
+  border: 1px solid #E5E7E9;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+
+/* ========================================================= */
+/* EFECTO SOLO EN TARJETAS DE TIPOS DE PRODUCTO              */
+/* ========================================================= */
+
+#DetalleProveedorModal .tarjeta-detalle:hover {
+  border-color: #F15A24;
+  box-shadow: 0 3px 10px rgba(52, 58, 64, 0.07);
+}
+
+
+/* ========================================================= */
+/* ETIQUETAS                                                 */
+/* ========================================================= */
+
+#DetalleProveedorModal small {
+  color: #747B82 !important;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+
+/* ========================================================= */
+/* TÍTULOS                                                    */
+/* ========================================================= */
+
+#DetalleProveedorModal h6,
+#DetalleProveedorModal h5,
+#DetalleProveedorModal h3 {
+  color: #343A40;
+}
+
+
+/* ========================================================= */
+/* TARJETAS DE TIPOS DE PRODUCTOS                            */
+/* ========================================================= */
+
+#DetalleProveedorModal .tarjeta-detalle {
+  height: 75px;
+}
+
+#DetalleProveedorModal .tarjeta-detalle .card-body {
+  padding: 16px;
+}
+
+
+/* ========================================================= */
+/* BOTÓN CERRAR                                               */
+/* ========================================================= */
+
+#DetalleProveedorModal .modal-footer .btn-secondary {
+  background-color: #6C757D;
+  border-color: #6C757D;
+}
+
+#DetalleProveedorModal .modal-footer .btn-secondary:hover {
+  background-color: #5C636A;
+  border-color: #5C636A;
+}
+
+
+/* ========================================================= */
+/* MODAL GUARDAR - CATEGORÍAS                                */
+/* ========================================================= */
+
+#ModalGuardar .modal-header {
+  background-color: #F7F7F8;
+  border-top: none;
+  border-bottom: 2px solid #F78055;
+}
+
+
+/* Campo */
+#ModalGuardar .form-control:focus,
+#ModalGuardar .form-select:focus {
+  border-color: #F78055;
+  box-shadow: 0 0 0 0.25rem rgba(247, 128, 85, 0.25);
+  outline: 0;
+}
+
+
+/* Botón guardar */
+#ModalGuardar button[type="submit"] {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  color: #FFFFFF;
+}
+
+#ModalGuardar button[type="submit"]:hover {
+  background-color: #D94D1E;
+  border-color: #D94D1E;
+  color: #FFFFFF;
+}
+
+#ModalGuardar button[type="submit"]:disabled {
+  background-color: #F15A24;
+  border-color: #F15A24;
+  opacity: 0.55;
+}
+
+
+/* Botón cerrar */
+#ModalGuardar .btn-secondary {
+  background-color: #6C757D;
+  border-color: #6C757D;
+  color: #FFFFFF;
+}
+
+#ModalGuardar .btn-secondary:hover {
+  background-color: #5C636A;
+  border-color: #5C636A;
+}
+
+
+/* Título de sección */
+#ModalGuardar .titulo-seccion {
+  color: #343A40;
+  font-weight: 600;
+  padding-left: 10px;
+  border-left: 3px solid #F15A24;
+}
+/* ========================================================= */
+/* BOTÓN X - ELIMINAR FOCUS AZUL                             */
+/* ========================================================= */
+
+.modal .btn-close:focus,
+.modal .btn-close:active,
+.modal .btn-close:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ========================================================= */
+/* AUTOCOMPLETADO - INPUTS                                   */
+/* ========================================================= */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #343A40 !important;
+  caret-color: #343A40 !important;
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  transition: background-color 9999s ease-in-out 0s;
+}

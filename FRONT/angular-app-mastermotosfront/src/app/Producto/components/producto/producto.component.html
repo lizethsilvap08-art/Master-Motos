@@ -1,0 +1,1325 @@
+
+<div class="container mt-2">
+  <div class="mx-auto" style="max-width: 1250px;">
+
+<!-- Título -->
+<div class="mb-3">
+  <h3 class="mb-0 fw-semibold">Productos</h3>
+</div>
+
+<!-- Buscador y botón -->
+<div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+
+  <!-- Buscador -->
+  <div class="buscador-productos">
+    <img
+        src="/Buscar-32.png"
+        alt="Detalles"
+        width="18"
+        height="18">
+
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Buscar producto..."
+      [value]="buscarProducto"
+      (input)="buscarProducto = $any($event.target).value">
+  </div>
+
+  <!-- Nuevo producto -->
+  <button
+    type="button"
+    class="btn btn-nuevo-producto px-4 rounded-3 shadow-sm"
+    data-bs-toggle="modal"
+    data-bs-target="#ModalGuardar">
+    <span style="position: relative; top: -1px;">Nuevo producto</span>
+  </button>
+
+</div>
+    
+
+    <!-- Tabla -->
+    <div class="border rounded-3 shadow-sm overflow-hidden">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+
+          <thead class="table-light">
+            <tr>
+              <th class="py-3 ps-3 text-secondary fw-medium">
+                Código
+              </th>
+
+              <th class="py-3 text-secondary fw-medium">
+                Nombre producto
+              </th>
+
+              <th class="py-3 text-secondary fw-medium">
+                Modelo moto
+              </th>
+
+              <th class="py-3 text-secondary fw-medium">
+                Marca
+              </th>
+
+              <th class="py-3 text-center text-secondary fw-medium">
+                Cantidad
+              </th>
+
+              <th class="py-3 text-center text-secondary fw-medium">
+                Precio salida
+              </th>
+
+              <th class="py-3 text-center text-secondary fw-medium">
+                Acciones
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let prod of productosFiltrados"
+              class="border-top" [ngClass]="{
+              'fila-stock-minimo': prod.cantidad === prod.cantidadMinima,
+              'fila-stock-critico': prod.cantidad < prod.cantidadMinima}">
+
+              <!-- Código -->
+              <td class="py-3 ps-3">
+                <span class="fw-semibold">
+                  {{ prod.codigoProducto }}
+                </span>
+              </td>
+
+              <!-- Producto -->
+              <td class="py-3">
+                <span class="fw-semibold">
+                  {{ prod.tipoProducto.nombre }}
+                </span>
+              </td>
+
+              <!-- Modelo moto -->
+              <td class="py-3">
+                <span class="fw-semibold">
+                  {{ prod.modeloMoto.nombre }}
+                </span>
+              </td>
+
+              <!-- Marca repuesto -->
+              <td class="py-3">
+                <span class="fw-semibold">
+                  {{ prod.marcaRepuesto.nombre }}
+                </span>
+              </td>
+
+<!-- Cantidad -->
+<td class="py-3 text-center">
+  <span
+    class="badge rounded-2"
+    [ngClass]="{
+      'bg-warning-subtle text-warning-emphasis': prod.cantidad === prod.cantidadMinima,
+      'bg-danger-subtle text-danger-emphasis': prod.cantidad < prod.cantidadMinima,
+      'bg-success-subtle text-success-emphasis': prod.cantidad > prod.cantidadMinima
+    }">
+    {{ prod.cantidad }}
+  </span>
+</td>
+
+              <!-- Precio -->
+              <td class="py-3 text-center">
+                {{ prod.precioSalida | currency:'COP':'$':'1.0-0' }}
+              </td>
+
+              <!-- Acciones -->
+              <td class="py-3">
+                <div class="d-flex justify-content-center align-items-center gap-3">
+
+                  <!-- Ver detalles -->
+                  <button
+                    class="btn border-0 bg-transparent p-0"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#DetalleProductoModal"
+                    (click)="verDetalles(prod)"
+                    title="Ver detalles">
+
+                    <img
+                      src="/detalles.png"
+                      alt="Detalles"
+                      width="28"
+                      height="28">
+                  </button>
+
+                  <!-- Eliminar -->
+                  <button
+                    class="btn border-0 bg-transparent p-0"
+                    type="button"
+                    (click)="eliminar(prod.idProducto)"
+                    title="Eliminar producto">
+
+                    <img
+                      src="/Borrar.png"
+                      alt="Eliminar"
+                      width="28"
+                      height="28">
+                  </button>
+
+                  <!-- Actualizar -->
+                  <button
+                    class="btn border-0 bg-transparent p-0"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#ActualizarModal"
+                    (click)="consultarById(prod.idProducto)"
+                    title="Editar producto">
+
+                    <img
+                      src="/icons8-editar-48.png"
+                      alt="Editar"
+                      width="28"
+                      height="28">
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+
+            <!-- Tabla vacía -->
+<tr *ngIf="productosFiltrados.length === 0">
+  <td colspan="7" class="text-center text-secondary py-4">
+
+    <span *ngIf="buscarProducto.trim() !== ''">
+      No se encontraron productos con esa búsqueda.
+    </span>
+
+    <span *ngIf="buscarProducto.trim() === ''">
+      No hay productos registrados.
+    </span>
+
+  </td>
+</tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+<!-- ====================================================== -->
+<!-- MODAL ACTUALIZAR -->
+<!-- ====================================================== -->
+
+<div
+  class="modal fade"
+  id="ActualizarModal"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+  tabindex="-1"
+  aria-labelledby="ActualizarModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog" style="max-width: 850px;">
+    <div class="modal-content" style="min-height: 390px;">
+
+      <!-- Encabezado -->
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="ActualizarModalLabel">
+          Actualizar producto
+        </h1>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+          (click)="limpiarActualizar()">
+        </button>
+      </div>
+
+      <!-- Contenido -->
+      <div
+        class="modal-body d-flex flex-column"
+        style="max-height: 72vh; overflow-y: auto; padding: 24px 30px;">
+
+        <form
+          (ngSubmit)="actualizar()"
+          [formGroup]="actualizarForm">
+
+          <!-- ========================================== -->
+          <!-- INFORMACIÓN BÁSICA -->
+          <!-- ========================================== -->
+
+          <h6 class="fw-semibold mb-3">
+            Información básica
+          </h6>
+
+          <div class="row g-3 mb-4">
+
+            <!-- Código -->
+            <div class="col-md-6">
+              <label for="codigoActualizar" class="form-label">
+                Código del producto:
+              </label>
+
+              <input
+                formControlName="codigoProducto"
+                id="codigoActualizar"
+                type="text"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Código del producto"
+                [class.is-invalid]="
+                  actualizarForm.get('codigoProducto')?.invalid &&
+                  actualizarForm.get('codigoProducto')?.touched">
+
+              <div class="invalid-feedback">
+                Por favor ingrese el código del producto.
+              </div>
+            </div>
+
+          </div>
+
+          <hr class="my-4">
+
+          <!-- ========================================== -->
+          <!-- INFORMACIÓN ECONÓMICA -->
+          <!-- ========================================== -->
+
+          <h6 class="fw-semibold mb-3">
+            Información económica
+          </h6>
+
+          <div class="row g-3 mb-4">
+
+            <!-- Precio entrada -->
+            <div class="col-md-6">
+              <label for="precioEntradaActualizar" class="form-label">
+                Precio de entrada:
+              </label>
+
+              <input
+                formControlName="precioEntrada"
+                id="precioEntradaActualizar"
+                type="number"
+                min="0.01"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Precio de entrada"
+                [class.is-invalid]="
+                  actualizarForm.get('precioEntrada')?.invalid &&
+                  actualizarForm.get('precioEntrada')?.touched">
+            </div>
+
+            <!-- Precio salida -->
+            <div class="col-md-6">
+              <label for="precioSalidaActualizar" class="form-label">
+                Precio de salida:
+              </label>
+
+              <input
+                formControlName="precioSalida"
+                id="precioSalidaActualizar"
+                type="number"
+                min="0.01"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Precio de salida"
+                [class.is-invalid]="
+                  actualizarForm.get('precioSalida')?.invalid &&
+                  actualizarForm.get('precioSalida')?.touched">
+            </div>
+
+            <!-- Cantidad -->
+            <div class="col-md-6">
+              <label for="cantidadActualizar" class="form-label">
+                Cantidad:
+              </label>
+
+              <input
+                formControlName="cantidad"
+                id="cantidadActualizar"
+                type="number"
+                min="0"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Cantidad"
+                [class.is-invalid]="
+                  actualizarForm.get('cantidad')?.invalid &&
+                  actualizarForm.get('cantidad')?.touched">
+            </div>
+
+            <!-- Cantidad mínima -->
+            <div class="col-md-6">
+              <label for="cantidadMinimaActualizar" class="form-label">
+                Cantidad mínima:
+              </label>
+
+              <input
+                formControlName="cantidadMinima"
+                id="cantidadMinimaActualizar"
+                type="number"
+                min="0"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Cantidad mínima"
+                [class.is-invalid]="
+                  actualizarForm.get('cantidadMinima')?.invalid &&
+                  actualizarForm.get('cantidadMinima')?.touched">
+            </div>
+
+          </div>
+
+          <hr class="my-4">
+
+          <!-- ========================================== -->
+          <!-- CARACTERÍSTICAS -->
+          <!-- ========================================== -->
+
+          <h6 class="fw-semibold mb-3">
+            Características
+          </h6>
+
+          <div class="row g-3 mb-4">
+
+            <!-- Medidas -->
+            <div class="col-md-6">
+              <label for="medidasActualizar" class="form-label">
+                Medidas:
+              </label>
+
+              <input
+                formControlName="medidas"
+                id="medidasActualizar"
+                type="text"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Medidas del producto">
+            </div>
+
+            <!-- Descripción -->
+            <div class="col-12">
+              <label for="descripcionActualizar" class="form-label">
+                Descripción:
+              </label>
+
+              <textarea
+                formControlName="descripcion"
+                id="descripcionActualizar"
+                class="form-control"
+                rows="3"
+                placeholder="Descripción del producto (opcional)">
+              </textarea>
+            </div>
+
+          </div>
+
+          <!-- ========================================== -->
+          <!-- BOTONES -->
+          <!-- ========================================== -->
+
+          <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+
+            <button
+              type="button"
+              id="cerrarActualizar"
+              class="btn btn-secondary px-4 rounded-3 shadow-sm"
+              style="height: 42px; min-width: 100px;"
+              data-bs-dismiss="modal"
+              (click)="limpiarActualizar()">
+
+              Cerrar
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary px-4 rounded-3 shadow-sm"
+              style="height: 42px; min-width: 110px;"
+              [disabled]="actualizarForm.invalid || !actualizarForm.dirty">
+
+              Actualizar
+            </button>
+
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ====================================================== -->
+<!-- MODAL GUARDAR -->
+<!-- ====================================================== -->
+
+<div
+  class="modal fade"
+  id="ModalGuardar"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+  tabindex="-1"
+  aria-labelledby="ModalGuardarLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog" style="max-width: 850px;">
+    <div class="modal-content" style="min-height: 390px;">
+
+      <!-- Encabezado -->
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="ModalGuardarLabel">
+          Nuevo producto
+        </h1>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+          (click)="limpiarGuardar()">
+        </button>
+      </div>
+
+      <!-- Contenido -->
+      <div
+        class="modal-body d-flex flex-column"
+        style="max-height: 72vh; overflow-y: auto; padding: 24px 30px;">
+
+        <form
+          (ngSubmit)="guardar()"
+          [formGroup]="guardarForm">
+
+          <!-- ========================================== -->
+          <!-- INFORMACIÓN BÁSICA -->
+          <!-- ========================================== -->
+
+          <h6 class="fw-semibold mb-3">
+            Información básica
+          </h6>
+
+          <div class="row g-3 mb-4">
+
+            <!-- Código -->
+            <div class="col-md-6">
+              <label for="codigoGuardar" class="form-label">
+                Código del producto:
+              </label>
+
+              <input
+                formControlName="codigoProducto"
+                id="codigoGuardar"
+                type="text"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Código producto"
+                [class.is-invalid]="
+                  guardarForm.get('codigoProducto')?.invalid &&
+                  guardarForm.get('codigoProducto')?.touched"
+                [class.is-valid]="
+                  !guardarForm.get('codigoProducto')?.invalid &&
+                  guardarForm.get('codigoProducto')?.touched">
+
+              <div class="invalid-feedback">
+                Por favor ingrese el código del producto.
+              </div>
+            </div>
+
+            <!-- Categoría -->
+            <div class="col-md-6">
+              <label for="categoriaGuardar" class="form-label">
+                Categoría:
+              </label>
+
+              <select
+                formControlName="categoria"
+                id="categoriaGuardar"
+                class="form-select"
+                style="height: 48px;"
+                [compareWith]="compararPorId"
+                [class.texto-vacio]="guardarForm.get('categoria')?.value === null"
+                (change)="cargarTiposPorCategoria()"
+                [class.is-invalid]="
+                  guardarForm.get('categoria')?.invalid &&
+                  guardarForm.get('categoria')?.touched">
+
+                <option [ngValue]="null">Seleccione una categoría</option>
+
+                <option *ngFor="let cat of categorias" [ngValue]="cat">
+                  {{ cat.nombre }}
+                </option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Por favor seleccione una categoría.
+              </div>
+            </div>
+
+            <!-- Tipo de producto -->
+            <div class="col-12">
+              <label for="tipoGuardar" class="form-label">
+                Tipo de producto:
+              </label>
+
+              <select
+                formControlName="tipoProducto"
+                id="tipoGuardar"
+                class="form-select"
+                style="height: 48px;"
+                [compareWith]="compararPorId"
+                [class.select-vacio]="!guardarForm.get('tipoProducto')?.value"
+                [class.is-invalid]="
+                  guardarForm.get('tipoProducto')?.invalid &&
+                  guardarForm.get('tipoProducto')?.touched">
+
+                <option [ngValue]="null">Seleccione un tipo de producto</option>
+
+                <option *ngFor="let tipo of tiposProducto" [ngValue]="tipo">
+                  {{ tipo.nombre }}
+                </option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Por favor seleccione un tipo de producto.
+              </div>
+            </div>
+
+          </div>
+
+          <hr class="my-4">
+
+          <!-- ========================================== -->
+          <!-- INFORMACIÓN ECONÓMICA -->
+          <!-- ========================================== -->
+
+          <h6 class="fw-semibold mb-3">
+            Información económica
+          </h6>
+
+          <div class="row g-3 mb-4">
+
+            <!-- Precio entrada -->
+            <div class="col-md-6">
+              <label for="precioEntradaGuardar" class="form-label">
+                Precio de entrada:
+              </label>
+
+              <input
+                formControlName="precioEntrada"
+                id="precioEntradaGuardar"
+                type="number"
+                min="0.01"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Precio de entrada"
+                [class.is-invalid]="
+                  guardarForm.get('precioEntrada')?.invalid &&
+                  guardarForm.get('precioEntrada')?.touched">
+            </div>
+
+            <!-- Precio salida -->
+            <div class="col-md-6">
+              <label for="precioSalidaGuardar" class="form-label">
+                Precio de salida:
+              </label>
+
+              <input
+                formControlName="precioSalida"
+                id="precioSalidaGuardar"
+                type="number"
+                min="0.01"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Precio de salida"
+                [class.is-invalid]="
+                  guardarForm.get('precioSalida')?.invalid &&
+                  guardarForm.get('precioSalida')?.touched">
+            </div>
+
+            <!-- Cantidad -->
+            <div class="col-md-6">
+              <label for="cantidadGuardar" class="form-label">
+                Cantidad:
+              </label>
+
+              <input
+                formControlName="cantidad"
+                id="cantidadGuardar"
+                type="number"
+                min="0"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Cantidad"
+                [class.is-invalid]="
+                  guardarForm.get('cantidad')?.invalid &&
+                  guardarForm.get('cantidad')?.touched">
+            </div>
+
+            <!-- Cantidad mínima -->
+            <div class="col-md-6">
+              <label for="cantidadMinimaGuardar" class="form-label">
+                Cantidad mínima:
+              </label>
+
+              <input
+                formControlName="cantidadMinima"
+                id="cantidadMinimaGuardar"
+                type="number"
+                min="0"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Cantidad mínima"
+                [class.is-invalid]="
+                  guardarForm.get('cantidadMinima')?.invalid &&
+                  guardarForm.get('cantidadMinima')?.touched">
+            </div>
+
+          </div>
+
+          <hr class="my-4">
+
+          <!-- ========================================== -->
+          <!-- INFORMACIÓN DEL PROVEEDOR -->
+          <!-- ========================================== -->
+
+          <h6 class="fw-semibold mb-3">
+            Información del proveedor
+          </h6>
+
+          <div class="row g-3 mb-4">
+
+            <!-- Proveedor -->
+            <div class="col-md-6">
+              <label for="proveedorGuardar" class="form-label">
+                Proveedor:
+              </label>
+
+              <select
+                formControlName="proveedor"
+                id="proveedorGuardar"
+                class="form-select"
+                style="height: 48px;"
+                [compareWith]="compararPorId"
+                [class.texto-vacio]="guardarForm.get('proveedor')?.value === null"
+                (change)="cargarMarcasPorProveedor()"
+                [class.is-invalid]="
+                  guardarForm.get('proveedor')?.invalid &&
+                  guardarForm.get('proveedor')?.touched">
+
+                <option [ngValue]="null">Seleccione un proveedor</option>
+
+                <option *ngFor="let prove of proveedores" [ngValue]="prove">
+                  {{ prove.nombre }}
+                </option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Por favor seleccione un proveedor.
+              </div>
+            </div>
+
+            <!-- Marca de repuesto -->
+            <div class="col-md-6">
+              <label for="marcaRepuestoGuardar" class="form-label">
+                Marca de repuesto:
+              </label>
+
+              <select
+                formControlName="marcaRepuesto"
+                id="marcaRepuestoGuardar"
+                class="form-select"
+                style="height: 48px;"
+                [compareWith]="compararPorId"
+                [class.texto-vacio]="guardarForm.get('marcaRepuesto')?.value === null"
+                [class.is-invalid]="
+                  guardarForm.get('marcaRepuesto')?.invalid &&
+                  guardarForm.get('marcaRepuesto')?.touched">
+
+                <option [ngValue]="null">Seleccione una marca</option>
+
+                <option *ngFor="let marca of marcasRepuesto" [ngValue]="marca">
+                  {{ marca.nombre }}
+                </option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Por favor seleccione una marca de repuesto.
+              </div>
+            </div>
+
+          </div>
+
+          <hr class="my-4">
+
+          <!-- ========================================== -->
+          <!-- COMPATIBILIDAD -->
+          <!-- ========================================== -->
+
+          <h6 class="fw-semibold mb-3">
+            Compatibilidad
+          </h6>
+
+          <div class="row g-3 mb-4">
+
+            <!-- Marca moto -->
+            <div class="col-md-6">
+              <label for="marcaMotoGuardar" class="form-label">
+                Marca de moto:
+              </label>
+
+              <select
+                formControlName="marcaMoto"
+                id="marcaMotoGuardar"
+                class="form-select"
+                style="height: 48px;"
+                [compareWith]="compararPorId"
+                [class.texto-vacio]="guardarForm.get('marcaMoto')?.value === null"
+                (change)="cargarModelosPorMarca()"
+                [class.is-invalid]="
+                  guardarForm.get('marcaMoto')?.invalid &&
+                  guardarForm.get('marcaMoto')?.touched">
+
+                <option [ngValue]="null">Seleccione una marca de moto</option>
+
+                <option *ngFor="let marca of marcasMoto" [ngValue]="marca">
+                  {{ marca.nombre }}
+                </option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Por favor seleccione una marca de moto.
+              </div>
+            </div>
+
+            <!-- Modelo moto -->
+            <div class="col-md-6">
+              <label for="modeloMotoGuardar" class="form-label">
+                Modelo de moto:
+              </label>
+
+              <select
+                formControlName="modeloMoto"
+                id="modeloMotoGuardar"
+                class="form-select"
+                style="height: 48px;"
+                [compareWith]="compararPorId"
+                [class.texto-vacio]="guardarForm.get('modeloMoto')?.value === null"
+                [class.is-invalid]="
+                  guardarForm.get('modeloMoto')?.invalid &&
+                  guardarForm.get('modeloMoto')?.touched">
+
+                <option [ngValue]="null">Seleccione un modelo</option>
+
+                <option *ngFor="let modelo of modelosMoto" [ngValue]="modelo">
+                  {{ modelo.nombre }}
+                </option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Por favor seleccione un modelo de moto.
+              </div>
+            </div>
+
+          </div>
+
+          <hr class="my-4">
+
+          <!-- ========================================== -->
+          <!-- CARACTERÍSTICAS -->
+          <!-- ========================================== -->
+
+          <h6 class="fw-semibold mb-3">
+            Características
+          </h6>
+
+          <div class="row g-3 mb-4">
+
+            <!-- Medidas -->
+            <div class="col-md-6">
+              <label for="medidasGuardar" class="form-label">
+                Medidas:
+              </label>
+
+              <input
+                formControlName="medidas"
+                id="medidasGuardar"
+                type="text"
+                class="form-control"
+                style="height: 48px;"
+                placeholder="Medidas del producto">
+            </div>
+
+            <!-- Color -->
+            <div class="col-md-6">
+              <label for="colorGuardar" class="form-label">
+                Color:
+              </label>
+
+              <select
+                formControlName="color"
+                id="colorGuardar"
+                class="form-select"
+                style="height: 48px;"
+                [compareWith]="compararPorId"
+                [class.texto-vacio]="guardarForm.get('color')?.value === null"
+                [class.is-invalid]="
+                  guardarForm.get('color')?.invalid &&
+                  guardarForm.get('color')?.touched">
+
+                <option [ngValue]="null">Seleccione un color</option>
+
+                <option *ngFor="let color of colores" [ngValue]="color">
+                  {{ color.nombre }}
+                </option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Por favor seleccione un color.
+              </div>
+            </div>
+
+            <!-- Posición -->
+            <div class="col-md-6">
+              <label for="posicionGuardar" class="form-label">
+                Posición:
+              </label>
+
+              <select
+                formControlName="posicion"
+                id="posicionGuardar"
+                class="form-select"
+                style="height: 48px;"
+                [compareWith]="compararPorId"
+                [class.texto-vacio]="guardarForm.get('posicion')?.value === null"
+                [class.is-invalid]="
+                  guardarForm.get('posicion')?.invalid &&
+                  guardarForm.get('posicion')?.touched">
+
+                <option [ngValue]="null">Seleccione una posición</option>
+
+                <option *ngFor="let posicion of posiciones" [ngValue]="posicion">
+                  {{ posicion.nombre }}
+                </option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Por favor seleccione una posición.
+              </div>
+            </div>
+
+            <!-- Descripción -->
+            <div class="col-12">
+              <label for="descripcionGuardar" class="form-label">
+                Descripción:
+              </label>
+
+              <textarea
+                formControlName="descripcion"
+                id="descripcionGuardar"
+                class="form-control"
+                rows="3"
+                placeholder="Descripción del producto (opcional)">
+              </textarea>
+            </div>
+
+          </div>
+
+          <!-- ========================================== -->
+          <!-- BOTONES -->
+          <!-- ========================================== -->
+
+          <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+
+            <button
+              type="button"
+              id="cerrarGuardar"
+              class="btn btn-secondary px-4 rounded-3 shadow-sm"
+              style="height: 42px; min-width: 100px;"
+              data-bs-dismiss="modal"
+              (click)="limpiarGuardar()">
+
+              Cerrar
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary px-4 rounded-3 shadow-sm"
+              style="height: 42px; min-width: 100px;"
+              [disabled]="guardarForm.invalid">
+
+              Crear
+            </button>
+
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====================================================== -->
+<!-- MODAL DETALLE DEL PRODUCTO -->
+<!-- ====================================================== -->
+
+<div
+  class="modal fade"
+  id="DetalleProductoModal"
+  tabindex="-1"
+  aria-labelledby="DetalleProductoModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <!-- Encabezado -->
+      <div class="modal-header py-2 px-3">
+        <div>
+          <h5 class="modal-title mb-0" id="DetalleProductoModalLabel">
+            Detalle del producto
+          </h5>
+
+          <p class="text-secondary small mb-0">
+            Información y características del producto
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Cerrar">
+        </button>
+      </div>
+
+      <!-- Contenido -->
+      <div class="modal-body p-3">
+
+        <div *ngIf="productoSeleccionado as prod">
+
+            <!-- ALERTA: STOCK POR DEBAJO DEL MÍNIMO -->
+  <div
+    *ngIf="prod.cantidad < prod.cantidadMinima"
+    class="alerta-stock alerta-stock-critico mb-3">
+
+    <div class="d-flex align-items-start gap-2">
+      <i class="bi bi-exclamation-octagon-fill"></i>
+
+      <div>
+        <strong>Stock crítico</strong>
+        <p class="mb-0">
+          La cantidad disponible está por debajo del mínimo establecido.
+          Se recomienda realizar una reposición.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ALERTA: STOCK EN EL MÍNIMO -->
+  <div
+    *ngIf="prod.cantidad === prod.cantidadMinima"
+    class="alerta-stock alerta-stock-minimo mb-3">
+
+    <div class="d-flex align-items-start gap-2">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+
+      <div>
+        <strong>Stock mínimo alcanzado</strong>
+        <p class="mb-0">
+          La cantidad disponible ha llegado al límite mínimo establecido.
+          Se recomienda programar su reposición.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+
+          <!-- Información principal -->
+          <div class="card border-0 bg-light mb-4">
+            <div class="card-body">
+
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                <div>
+                  <small class="text-secondary">
+                    NOMBRE DEL PRODUCTO
+                  </small>
+
+                  <h3 class="fw-semibold mb-0">
+                    {{ prod.tipoProducto.nombre }}
+                  </h3>
+                </div>
+
+                <span
+                  class="badge rounded-2"
+                  [ngClass]="{
+                    'bg-success-subtle text-success-emphasis': prod.estado,
+                    'bg-danger-subtle text-danger-emphasis': !prod.estado
+                  }">
+                  {{ prod.estado ? 'Activo' : 'Inactivo' }}
+                </span>
+
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Precios e inventario -->
+          <h5 class="fw-semibold mb-3 titulo-seccion">
+            Información de inventario
+          </h5>
+
+          <div class="row g-2 mb-4">
+
+            <div class="col-12 col-md-6">
+              <div class="card h-100">
+                <div class="card-body position-relative d-flex flex-column justify-content-center">
+                  <small class="text-secondary">CÓDIGO DEL PRODUCTO</small>
+                  <h6 class="fw-semibold mb-0">
+                    {{ prod.codigoProducto }}
+                  </h6>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card h-100">
+                <div class="card-body position-relative d-flex flex-column justify-content-center">
+                  <small class="text-secondary">PRECIO DE ENTRADA</small>
+                  <h5 class="fw-semibold mb-0">
+                    {{ prod.precioEntrada | currency:'COP':'$':'1.0-0' }}
+                  </h5>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card h-100">
+                <div class="card-body position-relative d-flex flex-column justify-content-center">
+                  <small class="text-secondary">PRECIO DE SALIDA</small>
+                  <h5 class="fw-semibold mb-0">
+                    {{ prod.precioSalida | currency:'COP':'$':'1.0-0' }}
+                  </h5>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card h-100">
+                <div class="card-body position-relative d-flex flex-column justify-content-center">
+                  <small class="text-secondary">CANTIDAD DISPONIBLE</small>
+                  <h5 class="fw-semibold mb-0">
+                    {{ prod.cantidad }}
+                  </h5>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card h-100">
+                <div class="card-body position-relative d-flex flex-column justify-content-center">
+                  <small class="text-secondary">CANTIDAD MÍNIMA</small>
+                  <h5 class="fw-semibold mb-0">
+                    {{ prod.cantidadMinima }}
+                  </h5>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          
+              <!-- INFORMACIÓN RELACIONADA Y CARACTERÍSTICAS -->
+<div class="row g-4 mb-4">
+
+  <!-- INFORMACIÓN RELACIONADA -->
+  <div class="col-12 col-lg-6">
+
+    <h5 class="fw-semibold mb-3 titulo-seccion">Información relacionada</h5>
+
+    <div class="row g-3">
+
+      <!-- Categoría -->
+      <div class="col-12">
+        <div class="card tarjeta-detalle">
+          <div class="card-body position-relative d-flex flex-column justify-content-center">
+            <small class="text-secondary">CATEGORÍA</small>
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <h6 class="mb-0">{{ prod.categoria.nombre }}</h6>
+              <span class="badge rounded-2 position-absolute top-50 end-0 translate-middle-y me-3"
+                [ngClass]="prod.categoria.estado
+                  ? 'bg-success-subtle text-success-emphasis'
+                  : 'bg-danger-subtle text-danger-emphasis'">
+                {{ prod.categoria.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- Proveedor -->
+      <div class="col-12">
+        <div class="card tarjeta-detalle">
+          <div class="card-body position-relative d-flex flex-column justify-content-center">
+            <small class="text-secondary">PROVEEDOR</small>
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <h6 class="mb-0">{{ prod.proveedor.nombre }}</h6>
+              <span class="badge rounded-2 position-absolute top-50 end-0 translate-middle-y me-3"
+                [ngClass]="prod.proveedor.estado
+                  ? 'bg-success-subtle text-success-emphasis'
+                  : 'bg-danger-subtle text-danger-emphasis'">
+                {{ prod.proveedor.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marca de repuesto -->
+      <div class="col-12 ">
+        <div class="card tarjeta-detalle">
+          <div class="card-body position-relative d-flex flex-column justify-content-center">
+            <small class="text-secondary">MARCA DE REPUESTO</small>
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <h6 class="mb-0">{{ prod.marcaRepuesto.nombre }}</h6>
+              <span class="badge rounded-2 position-absolute top-50 end-0 translate-middle-y me-3"
+                [ngClass]="prod.marcaRepuesto.estado
+                  ? 'bg-success-subtle text-success-emphasis'
+                  : 'bg-danger-subtle text-danger-emphasis'">
+                {{ prod.marcaRepuesto.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marca de moto -->
+      <div class="col-12">
+        <div class="card tarjeta-detalle">
+          <div class="card-body position-relative d-flex flex-column justify-content-center">
+            <small class="text-secondary">MARCA DE MOTO</small>
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <h6 class="mb-0">{{ prod.modeloMoto.marcaMoto.nombre }}</h6>
+              <span class="badge rounded-2 position-absolute top-50 end-0 translate-middle-y me-3"
+                [ngClass]="prod.modeloMoto.marcaMoto.estado
+                  ? 'bg-success-subtle text-success-emphasis'
+                  : 'bg-danger-subtle text-danger-emphasis'">
+                {{ prod.modeloMoto.marcaMoto.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modelo de moto -->
+      <div class="col-12 ">
+        <div class="card tarjeta-detalle">
+          <div class="card-body position-relative d-flex flex-column justify-content-center">
+            <small class="text-secondary">MODELO DE MOTO</small>
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <h6 class="mb-0">{{ prod.modeloMoto.nombre }}</h6>
+              <span class="badge rounded-2 position-absolute top-50 end-0 translate-middle-y me-3"
+                [ngClass]="prod.modeloMoto.estado
+                  ? 'bg-success-subtle text-success-emphasis'
+                  : 'bg-danger-subtle text-danger-emphasis'">
+                {{ prod.modeloMoto.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- CARACTERÍSTICAS -->
+  <div class="col-12 col-lg-6">
+
+    <h5 class="fw-semibold mb-3 titulo-seccion">Características</h5>
+
+    <div class="row g-3">
+
+      <!-- Medidas -->
+      <div class="col-12">
+        <div class="card tarjeta-detalle">
+          <div class="card-body position-relative d-flex flex-column justify-content-center">
+            <small class="text-secondary">MEDIDAS</small>
+            <div class="d-flex justify-content-between align-items-center gap-2">
+            <h6 class="mb-0">
+              {{ prod.medidas || 'No especificadas' }}
+            </h6>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color -->
+      <div class="col-12 ">
+        <div class="card tarjeta-detalle">
+          <div class="card-body position-relative d-flex flex-column justify-content-center">
+            <small class="text-secondary">COLOR</small>
+            <div class="d-flex justify-content-between align-items-center gap-2">
+            <h6 class="mb-0">{{ prod.color.nombre }}</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- Posición -->
+      <div class="col-12 ">
+        <div class="card tarjeta-detalle">
+          <div class="card-body position-relative d-flex flex-column justify-content-center">
+            <small class="text-secondary">POSICIÓN</small>
+            <div class="d-flex justify-content-between align-items-center gap-2">
+            <h6 class="mb-0">{{ prod.posicion.nombre }}</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- DESCRIPCIÓN -->
+<div class="row mb-4">
+  <div class="col-12">
+
+    <h5 class="fw-semibold mb-3 titulo-seccion">Descripción</h5>
+
+    <div class="card">
+      <div class="card-body">
+        <p class="mb-0">
+          {{ prod.descripcion || 'Sin descripción registrada' }}
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+      <!-- Pie del modal -->
+      <div class="modal-footer py-2 px-3">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal">
+          Cerrar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+

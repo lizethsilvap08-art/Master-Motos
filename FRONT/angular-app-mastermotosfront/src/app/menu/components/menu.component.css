@@ -1,0 +1,249 @@
+
+/* ================================================= */
+/* CONTENEDOR DEL MENÚ */
+/* ================================================= */
+
+.menu-lateral {
+  height: 100%;
+  min-height: 0;
+
+  width: 100%;
+  min-width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: #3A3F47;
+  color: white;
+
+  position: relative;
+
+  box-sizing: border-box;
+}
+
+/* ================================================= */
+/* ENCABEZADO DEL MENÚ */
+/* ================================================= */
+
+.menu-encabezado {
+  position: relative;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 22px 18px 15px;
+
+  border-bottom: 1px solid #41464B;
+
+  background-color: #3A3F47;
+
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+}
+
+.menu-encabezado span {
+  color: #AEB4BA;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.btn-cerrar-menu {
+  width: 24px;
+  height: 24px;
+
+  min-width: 24px;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.btn-cerrar-menu img {
+  width: 18px;
+  height: 18px;
+
+  display: block;
+
+  object-fit: contain;
+}
+
+.btn-cerrar-menu:hover {
+  color: #F47732;
+}
+
+/* ================================================= */
+/* LISTA DE MÓDULOS */
+/* ================================================= */
+
+.menu-lista {
+  padding: 15px !important;
+
+  flex: 1;
+
+  min-height: 0;
+
+  overflow: visible;
+
+  padding-bottom: 15px !important;
+}
+
+.menu-modulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 13px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #F1F1F1;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.menu-modulo:hover {
+  background-color: #41464B;
+  color: #F47732;
+}
+
+.menu-modulo i {
+  font-size: 11px;
+  color: #AEB4BA;
+}
+
+/* ================================================= */
+/* SUBMÓDULOS */
+/* ================================================= */
+
+.menu-sublista {
+  margin: 7px 0 5px 13px;
+  padding-left: 10px;
+  border-left: 1px solid #555B60;
+  gap: 3px;
+}
+
+.menu-submodulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #C8CDD1;
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.menu-submodulo:hover {
+  color: #F47732;
+  background-color: #383D42;
+}
+
+/* ================================================= */
+/* INDICADOR DE SUBMÓDULO */
+/* ================================================= */
+
+.punto-menu {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #777E84;
+  flex-shrink: 0;
+}
+
+/* ================================================= */
+/* OPCIÓN SELECCIONADA */
+/* ================================================= */
+
+.menu-submodulo.active-link {
+  background-color: #F47732;
+  color: white;
+  font-weight: 600;
+}
+
+.menu-submodulo.active-link .punto-menu {
+  background-color: white;
+}
+
+/* ================================================= */
+/* CERRAR SESIÓN */
+/* ================================================= */
+
+.menu-cerrar-sesion {
+  position: fixed;
+  transition: transform 0.3s ease;
+
+  left: 0;
+  bottom: 0;
+
+  width: 16.666667%;
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 0;
+  padding: 0 18px;
+
+  border: none;
+  border-top: 1px solid #41464B;
+
+  background-color: #3A3F47;
+  color: #C8CDD1;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-align: left;
+  white-space: nowrap;
+
+  cursor: pointer;
+  box-sizing: border-box;
+
+  z-index: 1000;
+
+  transition:
+    transform 0.3s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.menu-cerrar-sesion.menu-cerrar-oculto {
+  transform: translateX(-100%);
+}
+
+.menu-cerrar-sesion i {
+  width: 16px;
+
+  color: #AEB4BA;
+  font-size: 14px;
+
+  flex-shrink: 0;
+}
+
+.menu-cerrar-sesion:hover {
+  color: #F47732;
+  background-color: #41464B;
+}
+
+.menu-cerrar-sesion:hover i {
+  color: #F47732;
+}

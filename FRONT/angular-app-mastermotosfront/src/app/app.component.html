@@ -1,0 +1,62 @@
+<!-- CONTENIDO SIN MENÚ (LOGIN) -->
+<div *ngIf="!mostrarLayout">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- DISEÑO PRINCIPAL -->
+<div *ngIf="mostrarLayout" class="layout-principal">
+
+  <!-- ENCABEZADO -->
+  <header class="encabezado-principal">
+
+    <button
+      type="button"
+      class="btn-menu"
+      (click)="menuAbierto = !menuAbierto"
+      aria-label="Mostrar u ocultar menú">
+      <img
+        src="/menu.png"
+        alt="Detalles"
+        width="42"
+        height="42">
+
+    </button>
+
+    <h1 class="titulo-principal">
+      Master <span>Motos</span>
+    </h1>
+
+  </header>
+
+  <!-- CONTENEDOR GENERAL -->
+  <div class="contenedor-principal">
+
+    <!-- MENÚ LATERAL -->
+<aside
+  class="sidebar"
+  [class.sidebar-oculto]="!menuAbierto">
+
+  <app-menu
+    [abierto]="menuAbierto"
+    (cerrar)="menuAbierto = false">
+  </app-menu>
+
+</aside>
+
+    <!-- CONTENIDO -->
+    <main
+      class="contenido-principal"
+      [class.con-menu]="menuAbierto">
+
+      <router-outlet></router-outlet>
+
+    </main>
+
+  </div>
+
+</div>
+
+
+
+
+
